@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-green: #00ff66;
+  --color-obsidian: #050505;
+  --color-gold: #ffd700;
+  
+  --font-sans: 'Outfit', sans-serif;
+}
+
+/* Global Reset and Typography */
+:root {
+  font-family: 'Outfit', Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.95);
+  background-color: #050505; /* Deep dark obsidian as requested */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Important for scroll-driven 3D experience where R3F canvas handles the virtual scroll */
+  background-color: #050505;
+}
+
+/* Hide scrollbar for the entire page, since scroll is managed virtual by Drei's ScrollControls */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
