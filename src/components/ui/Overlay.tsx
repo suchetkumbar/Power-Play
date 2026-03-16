@@ -1,27 +1,55 @@
+import { useRef } from 'react'
+import { useScroll } from '@react-three/drei'
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
 export function Overlay() {
+  const scroll = useScroll()
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useGSAP(() => {
+    // Return early if the scroll element isn't ready
+    if (!scroll.el) return
+
+    // We attach ScrollTriggers to the sections to fade them in/out dynamically
+    // as the 3D canvas scrolls behind them.
+    const sections = gsap.utils.toArray('section') as HTMLElement[]
+    
+    sections.forEach((section, i) => {
+      // The first section is already visible, handle others with scroll
+      if (i > 0) {
+        gsap.from(section.children, {
+          y: 50,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            scroller: scroll.el,
+            start: 'top 75%',
+            end: 'bottom 25%',
+            toggleActions: 'play reverse play reverse'
+          }
+        })
+      }
+    })
+  }, { scope: containerRef, dependencies: [scroll.el] })
+
   return (
-    <div className="absolute top-0 left-0 w-full h-full text-white pointer-events-none">
-      {/* Navbar overlay - Fixed position, Igloo-inspired glassmorphism */}
-      <nav className="fixed top-0 left-0 w-full p-8 flex justify-between items-center z-50 pointer-events-auto mix-blend-difference">
-        <div className="text-2xl font-black tracking-tighter uppercase text-neon-green">
-          Power Play.
-        </div>
-        <div className="flex gap-8 font-semibold text-sm tracking-widest uppercase">
-          <a href="#" className="hover:text-neon-green transition-colors">Gear</a>
-          <a href="#" className="hover:text-neon-green transition-colors">Collections</a>
-          <a href="#" className="hover:text-neon-green transition-colors">About</a>
-        </div>
-        <button className="bg-white text-obsidian px-6 py-2 font-bold rounded-full hover:bg-neon-green transition-all uppercase text-sm tracking-wider">
-          Cart (0)
-        </button>
-      </nav>
+    <div ref={containerRef} className="w-full text-white pointer-events-none">
 
       {/* Page 1: Hero (Drink Som inspired minimalist bold typography) */}
-      <section className="h-screen w-full flex flex-col justify-center px-[10vw] pointer-events-auto">
-        <h1 className="text-[12vw] leading-none font-black tracking-tighter mix-blend-difference">
-          OWN<br />THE<br /><span className="text-neon-green">CREASE.</span>
-        </h1>
-        <p className="mt-8 max-w-md text-xl font-light text-gray-300 mix-blend-difference">
+      <section className="h-screen w-full flex flex-col justify-center px-[8vw] pointer-events-auto">
+        <div className="overflow-hidden">
+          <h1 className="text-[14vw] leading-[0.85] font-black tracking-tighter mix-blend-difference mb-6">
+            OWN<br />THE<br /><span className="text-neon-green drop-shadow-[0_0_15px_rgba(0,255,102,0.5)]">CREASE.</span>
+          </h1>
+        </div>
+        <p className="max-w-md text-lg md:text-xl font-light text-gray-300 mix-blend-difference tracking-wide leading-relaxed">
           Premium grade cricket equipment engineered for peak performance and unyielding dominance. Scroll down to enter the armory.
         </p>
       </section>
